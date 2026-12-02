@@ -1,0 +1,17 @@
+API_URL enthält die Adresse deiner CodeIgniter-API.
+
+
+
+fetch() sendet eine GET-Anfrage an http://localhost:8080/api/fahrzeuge.
+
+
+
+response.ok prüft, ob die Anfrage erfolgreich war.
+
+
+
+response.json() wandelt die Antwort in JavaScript-Daten um.
+
+
+
+export ermöglicht es, die Funktion in anderen Vue-Dateien zu verwenden.
