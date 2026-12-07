@@ -4,7 +4,7 @@ import FahrzeugKart from './components/fahrzeugKart.vue'
 
 <template>
   <div>
-    <h1>Parkhausverwaltung</h1>
+    <h1>Flughafen Parkhaus</h1>
 
     <FahrzeugKart />
   </div>
