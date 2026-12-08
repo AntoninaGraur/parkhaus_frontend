@@ -1,12 +1,26 @@
 <script setup>
 import { ref, onMounted, computed } from 'vue'
 import { getStellplaetze, getFahrzeuge } from '../services/parplatzAPI.js'
+import FahrzeugKart from './fahrzeugKart.vue'
 import '../styles/parkplatzStyle.css'
-
+import '../styles/fahrzeugStyle.css'
 const stellplaetze = ref([])
 const fahrzeuge = ref([])
 const loading = ref(true)
 const error = ref('')
+
+
+const popupOffen = ref(false)
+
+function popupOeffnen() {
+  popupOffen.value = true
+}
+
+function popupSchliessen() {
+  popupOffen.value = false
+}
+
+
 
 // Aktuell ausgewählte Parkebene
 const aktiveEbene = ref(1)
@@ -93,42 +107,24 @@ onMounted(() => {
               {{ findeFahrzeug(platz.fahrzeug_id).marke }}
               {{ findeFahrzeug(platz.fahrzeug_id).modell }}
             </p>
-            <!-- Ausklappbare Fahrzeugdetails -->
-            <details class="fahrzeug-details">
-              <summary>Fahrzeugdetails</summary>
+            <!--Fahrzeugdetails -->
+            <div>
+              <button @click="popupOeffnen">
+                Fahrzeugdetails
+              </button>
 
-              <div class="details-inhalt">
-                <p>
-                  <strong>Fahrzeug-ID:</strong>
-                  {{ findeFahrzeug(platz.fahrzeug_id).far_id }}
-                </p>
+              <Teleport to="body">
+                <div v-if="popupOffen" class="popup-overlay" @click.self="popupSchliessen">
+                  <div class="popup" role="dialog" aria-modal="true" aria-label="Fahrzeugübersicht">
+                    <button class="popup-schliessen" @click="popupSchliessen" aria-label="Schließen">
+                      ✕
+                    </button>
 
-                <p>
-                  <strong>Kennzeichen:</strong>
-                  {{ findeFahrzeug(platz.fahrzeug_id).kennzeichen }}
-                </p>
-
-                <p>
-                  <strong>Marke:</strong>
-                  {{ findeFahrzeug(platz.fahrzeug_id).marke }}
-                </p>
-
-                <p>
-                  <strong>Modell:</strong>
-                  {{ findeFahrzeug(platz.fahrzeug_id).modell }}
-                </p>
-
-                <p>
-                  <strong>Baujahr:</strong>
-                  {{ findeFahrzeug(platz.fahrzeug_id).baujahr }}
-                </p>
-
-                <p>
-                  <strong>Gast-ID:</strong>
-                  {{ findeFahrzeug(platz.fahrzeug_id).gast_id }}
-                </p>
-              </div>
-            </details>
+                    <FahrzeugKart />
+                  </div>
+                </div>
+              </Teleport>
+            </div>
           </template>
           <p v-else>Fahrzeugdaten nicht gefunden</p>
         </div>
