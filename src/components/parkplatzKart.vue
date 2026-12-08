@@ -5,6 +5,8 @@ import FahrzeugKart from './fahrzeugKart.vue'
 import '../styles/parkplatzStyle.css'
 import '../styles/fahrzeugStyle.css'
 import SuchenKart from './suchenKart.vue'
+import { toast } from 'vue3-toastify'
+
 
 const stellplaetze = ref([])
 const fahrzeuge = ref([])
@@ -24,8 +26,34 @@ const suchFilter = ref({
 
 function filterAktualisieren(neuerFilter) {
   suchFilter.value = neuerFilter
-}
 
+  const suche = neuerFilter.suche.trim().toLowerCase()
+
+  if (!suche) return
+
+  const gefundenerParkplatz = stellplaetze.value.find((platz) => {
+    const nummerPasst =
+      String(platz.nummer ?? '').toLowerCase() === suche
+
+    const statusPasst =
+      neuerFilter.status === 'alle' ||
+      String(platz.STATUS ?? '').toLowerCase() === neuerFilter.status
+
+    return nummerPasst && statusPasst
+  })
+
+  if (gefundenerParkplatz) {
+    const neueEbene = Number(gefundenerParkplatz.ebene_id)
+
+    if (aktiveEbene.value !== neueEbene) {
+      aktiveEbene.value = neueEbene
+
+      toast.success(
+        `Parkplatz ${gefundenerParkplatz.nummer} auf Ebene ${neueEbene} gefunden!`
+      )
+    }
+  }
+}
 // Stellplätze nach Ebene filtern
 const gefilterteStellplaetze = computed(() => {
   return stellplaetze.value
