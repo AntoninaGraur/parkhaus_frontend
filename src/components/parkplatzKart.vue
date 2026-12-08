@@ -57,7 +57,7 @@ onMounted(() => {
 
 <template>
   <div class="parkplatz-container">
-    <h2>Parkplätze Übersicht</h2>
+    <h2>Parkebene {{ aktiveEbene }}</h2>
 
     <!-- Auswahl der Parkebenen -->
     <div class="ebenen-auswahl">
@@ -67,7 +67,7 @@ onMounted(() => {
       </button>
     </div>
 
-    <h3>Parkebene {{ aktiveEbene }}</h3>
+    <h3>Parkplätze Übersicht</h3>
 
     <p v-if="loading">Stellplätze werden geladen...</p>
 
@@ -93,12 +93,45 @@ onMounted(() => {
               {{ findeFahrzeug(platz.fahrzeug_id).marke }}
               {{ findeFahrzeug(platz.fahrzeug_id).modell }}
             </p>
+            <!-- Ausklappbare Fahrzeugdetails -->
+            <details class="fahrzeug-details">
+              <summary>Fahrzeugdetails</summary>
+
+              <div class="details-inhalt">
+                <p>
+                  <strong>Fahrzeug-ID:</strong>
+                  {{ findeFahrzeug(platz.fahrzeug_id).far_id }}
+                </p>
+
+                <p>
+                  <strong>Kennzeichen:</strong>
+                  {{ findeFahrzeug(platz.fahrzeug_id).kennzeichen }}
+                </p>
+
+                <p>
+                  <strong>Marke:</strong>
+                  {{ findeFahrzeug(platz.fahrzeug_id).marke }}
+                </p>
+
+                <p>
+                  <strong>Modell:</strong>
+                  {{ findeFahrzeug(platz.fahrzeug_id).modell }}
+                </p>
+
+                <p>
+                  <strong>Baujahr:</strong>
+                  {{ findeFahrzeug(platz.fahrzeug_id).baujahr }}
+                </p>
+
+                <p>
+                  <strong>Gast-ID:</strong>
+                  {{ findeFahrzeug(platz.fahrzeug_id).gast_id }}
+                </p>
+              </div>
+            </details>
           </template>
           <p v-else>Fahrzeugdaten nicht gefunden</p>
         </div>
-        <p v-if="platz.fahrzeug_id">
-          Fahrzeug: {{ platz.fahrzeug_id }}
-        </p>
       </div>
     </div>
   </div>
