@@ -1,0 +1,21 @@
+.status-verwaltung {
+  margin-top: 15px;
+}
+
+button {
+  padding: 10px 15px;
+  margin: 5px;
+  border: none;
+  border-radius: 8px;
+  background-color: #0865d9;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #064da5;
+}
+
+p {
+  margin: 10px 0;
+}
