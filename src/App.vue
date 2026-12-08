@@ -1,13 +1,18 @@
 <script setup>
-//import FahrzeugKart from './components/fahrzeugKart.vue'
 import ParkplatzKart from './components/parkplatzKart.vue'
+import ParkPlatzHeaderStatistik from './components/parkPlatzHeaderStatistik.vue'
+
+
+
+
 </script>
 
 <template>
   <div>
-    <h1>Flughafen Parkhaus</h1>
+
+    <ParkPlatzHeaderStatistik />
+
     <ParkplatzKart />
+
   </div>
 </template>
-
-<style scoped></style>

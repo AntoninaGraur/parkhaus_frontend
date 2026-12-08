@@ -9,18 +9,20 @@ const fahrzeuge = ref([])
 const loading = ref(true)
 const error = ref('')
 
-
 const popupOffen = ref(false)
+const ausgewaehltesFahrzeug = ref(null)
 
-function popupOeffnen() {
-  popupOffen.value = true
+function popupOeffnen(platz) {
+  ausgewaehltesFahrzeug.value = findeFahrzeug(platz.fahrzeug_id)
+  if (ausgewaehltesFahrzeug.value) {
+    popupOffen.value = true
+  }
 }
 
 function popupSchliessen() {
   popupOffen.value = false
+  ausgewaehltesFahrzeug.value = null
 }
-
-
 
 // Aktuell ausgewählte Parkebene
 const aktiveEbene = ref(1)
@@ -109,26 +111,24 @@ onMounted(() => {
             </p>
             <!--Fahrzeugdetails -->
             <div>
-              <button @click="popupOeffnen">
+              <button @click="popupOeffnen(platz)" class="details-button" aria-label="Fahrzeugdetails anzeigen">
                 Fahrzeugdetails
               </button>
-
-              <Teleport to="body">
-                <div v-if="popupOffen" class="popup-overlay" @click.self="popupSchliessen">
-                  <div class="popup" role="dialog" aria-modal="true" aria-label="Fahrzeugübersicht">
-                    <button class="popup-schliessen" @click="popupSchliessen" aria-label="Schließen">
-                      ✕
-                    </button>
-
-                    <FahrzeugKart />
-                  </div>
-                </div>
-              </Teleport>
             </div>
           </template>
           <p v-else>Fahrzeugdaten nicht gefunden</p>
         </div>
       </div>
     </div>
+    <Teleport to="body">
+      <div v-if="popupOffen" class="popup-overlay" @click.self="popupSchliessen">
+        <div class="popup" role="dialog" aria-modal="true" aria-label="Fahrzeugübersicht">
+          <button class="popup-schliessen" @click="popupSchliessen" aria-label="Schließen">
+            ✕
+          </button>
+          <FahrzeugKart v-if="ausgewaehltesFahrzeug" :fahrzeug="ausgewaehltesFahrzeug" />
+        </div>
+      </div>
+    </Teleport>
   </div>
 </template>

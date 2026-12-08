@@ -1,54 +1,34 @@
 <script setup>
-import { ref, onMounted } from 'vue'
-import { getFahrzeuge } from '../services/parplatzAPI.js'
 import '../styles/fahrzeugStyle.css'
 
-const fahrzeuge = ref([])
-const fehler = ref('')
-
-
-async function ladeFahrzeuge() {
-  try {
-    fahrzeuge.value = await getFahrzeuge()
-  } catch (error) {
-    fehler.value = error.message
+defineProps({
+  fahrzeug: {
+    type: Object,
+    required: true
   }
-}
-
-onMounted(() => {
-  ladeFahrzeuge()
 })
-
 </script>
 
 <template>
   <div class="fahrzeug-container">
 
-    <h2>Fahrzeuge Übersicht</h2>
+    <h2>Fahrzeugdetails</h2>
 
-    <p v-if="fehler">{{ fehler }}</p>
+    <div class="fahrzeug-karte">
 
-    <div v-else class="fahrzeug-liste">
+      <div class="kennzeichen">
+        {{ fahrzeug.kennzeichen }}
+      </div>
 
-      <div v-for="fahrzeug in fahrzeuge" :key="fahrzeug.far_id" class="fahrzeug-karte">
+      <div class="fahrzeug-info">
+        {{ fahrzeug.marke }} {{ fahrzeug.modell }}
+      </div>
 
-        <div class="kennzeichen">
-          {{ fahrzeug.kennzeichen }}
-        </div>
-
-        <div class="fahrzeug-info">
-          {{ fahrzeug.marke }} {{ fahrzeug.modell }}
-        </div>
-
-        <div class="baujahr">
-          Baujahr: {{ fahrzeug.baujahr }}
-        </div>
-
+      <div class="baujahr">
+        Baujahr: {{ fahrzeug.baujahr }}
       </div>
 
     </div>
 
   </div>
 </template>
-
-<style scoped></style>
