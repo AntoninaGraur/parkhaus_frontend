@@ -12,7 +12,7 @@ export async function getFahrzeuge() {
 
 //getStellplatz
 export async function getStellplaetze() {
-  const response = await fetch(`${API_URL}/stellplatz`)
+  const response = await fetch(`${API_URL}/stellplaetze`)
 
   if (!response.ok) {
     throw new Error('Fehler beim Laden der Stellplätze')

@@ -24,7 +24,7 @@ onMounted(() => {
 <template>
   <div class="fahrzeug-container">
 
-    <h2>Parkplätze Übersicht</h2>
+    <h2>Fahrzeuge Übersicht</h2>
 
     <p v-if="fehler">{{ fehler }}</p>
 

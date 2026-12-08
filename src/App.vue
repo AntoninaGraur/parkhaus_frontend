@@ -1,5 +1,6 @@
 <script setup>
 import FahrzeugKart from './components/fahrzeugKart.vue'
+import ParkplatzKart from './components/parkplatzKart.vue'
 </script>
 
 <template>
@@ -7,6 +8,7 @@ import FahrzeugKart from './components/fahrzeugKart.vue'
     <h1>Flughafen Parkhaus</h1>
 
     <FahrzeugKart />
+    <ParkplatzKart />
   </div>
 </template>
 
