@@ -4,6 +4,8 @@ import { getStellplaetze, getFahrzeuge } from '../services/parplatzAPI.js'
 import FahrzeugKart from './fahrzeugKart.vue'
 import '../styles/parkplatzStyle.css'
 import '../styles/fahrzeugStyle.css'
+import SuchenKart from './suchenKart.vue'
+
 const stellplaetze = ref([])
 const fahrzeuge = ref([])
 const loading = ref(true)
@@ -11,6 +13,40 @@ const error = ref('')
 
 const popupOffen = ref(false)
 const ausgewaehltesFahrzeug = ref(null)
+
+// Aktuell ausgewählte Parkebene
+const aktiveEbene = ref(1)
+
+const suchFilter = ref({
+  suche: '',
+  status: 'alle',
+})
+
+function filterAktualisieren(neuerFilter) {
+  suchFilter.value = neuerFilter
+}
+
+// Stellplätze nach Ebene filtern
+const gefilterteStellplaetze = computed(() => {
+  return stellplaetze.value
+    .filter((platz) => {
+      // Nur die ausgewählte Parkebene
+      const richtigeEbene = Number(platz.ebene_id) === aktiveEbene.value
+
+      // Parkplatznummer prüfen
+      const richtigeNummer = String(platz.nummer ?? '')
+        .toLowerCase()
+        .includes(suchFilter.value.suche)
+
+      // Parkplatzstatus prüfen
+      const richtigerStatus =
+        suchFilter.value.status === 'alle' ||
+        String(platz.STATUS ?? '').toLowerCase() === suchFilter.value.status
+
+      return richtigeEbene && richtigeNummer && richtigerStatus
+    })
+    .sort((a, b) => a.nummer.localeCompare(b.nummer, 'de', { numeric: true }))
+})
 
 function popupOeffnen(platz) {
   ausgewaehltesFahrzeug.value = findeFahrzeug(platz.fahrzeug_id)
@@ -23,16 +59,6 @@ function popupSchliessen() {
   popupOffen.value = false
   ausgewaehltesFahrzeug.value = null
 }
-
-// Aktuell ausgewählte Parkebene
-const aktiveEbene = ref(1)
-
-// Stellplätze nach Ebene filtern
-const gefilterteStellplaetze = computed(() => {
-  return stellplaetze.value
-    .filter((platz) => Number(platz.ebene_id) === aktiveEbene.value)
-    .sort((a, b) => a.nummer.localeCompare(b.nummer, 'de', { numeric: true }))
-})
 
 // Passendes Fahrzeug zum Stellplatz finden
 function findeFahrzeug(fahrzeugId) {
@@ -73,7 +99,7 @@ onMounted(() => {
 
 <template>
   <div class="parkplatz-container">
-    <h2>Parkebene {{ aktiveEbene }}</h2>
+    <h4>Parkebene {{ aktiveEbene }}</h4>
 
     <!-- Auswahl der Parkebenen -->
     <div class="ebenen-auswahl">
@@ -82,7 +108,7 @@ onMounted(() => {
         Ebene {{ ebene }}
       </button>
     </div>
-
+    <SuchenKart @filter-aendern="filterAktualisieren" />
     <h3>Parkplätze Übersicht</h3>
 
     <p v-if="loading">Stellplätze werden geladen...</p>
