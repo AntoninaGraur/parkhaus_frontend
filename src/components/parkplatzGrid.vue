@@ -55,7 +55,7 @@ function popupSchliessen() {
 
 <template>
   <div class="parkplatz-container">
-    <h4>Parkebene {{ aktiveEbene }}</h4>
+
 
     <!-- Parkebenen auswählen -->
     <div class="ebenen-auswahl">

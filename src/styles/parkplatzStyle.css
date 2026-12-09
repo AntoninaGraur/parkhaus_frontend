@@ -11,13 +11,14 @@
   box-sizing: border-box;
 }
 
-.parkplatz-container h3 {
+.parkplatz-nummer {
   font-size: 22px;
   font-weight: 700;
-  margin-bottom: 20px;
+  margin-bottom: 0;
 }
 
-.parkplatz-container h4 {
+.parkplatz-ebene-header {
+  margin: 0px;
   font-size: 20px;
   color: #183b65;
 }

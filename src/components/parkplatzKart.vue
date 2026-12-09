@@ -28,7 +28,7 @@ const emit = defineEmits(['details-oeffnen', 'status-aendern'])
 <template>
   <div class="parkplatz" :class="platz.STATUS">
     <!-- Parkplatzinformationen -->
-    <h3>{{ platz.nummer }}</h3>
+    <h3 class="parkplatz-nummer">{{ platz.nummer }}</h3>
     <span class="status-badge" :class="platz.STATUS">
       {{ platz.STATUS }}
     </span>
