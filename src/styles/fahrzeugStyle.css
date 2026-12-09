@@ -1,6 +1,18 @@
+/* =====================================
+   FAHRZEUG CONTAINER
+===================================== */
+
 .fahrzeug-container {
-  padding: 20px;
+  width: 100%;
+  padding: 10px;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+  color: #172033;
 }
+
+/* =====================================
+   FAHRZEUG LISTE
+===================================== */
 
 .fahrzeug-liste {
   display: flex;
@@ -8,16 +20,19 @@
   gap: 15px;
 }
 
+/* =====================================
+   FAHRZEUG KARTE
+===================================== */
+
 .fahrzeug-karte {
-  width: 180px;
-  min-height: 110px;
+  width: 100%;
+  min-height: 120px;
 
-  background-color: #e2e0e0;
-  border: 2px solid #0f1169;
+  background-color: #ffffff;
+  border: 1px solid #d5dfef;
+  border-radius: 12px;
 
-  border-radius: 5px;
-
-  padding: 15px;
+  padding: 18px;
 
   display: flex;
   flex-direction: column;
@@ -25,81 +40,201 @@
   align-items: center;
 
   text-align: center;
-  color: #111;
+  color: #172033;
+
+  box-shadow: 0 3px 10px rgba(20, 50, 90, 0.06);
+
+  box-sizing: border-box;
 }
+
+/* =====================================
+   KENNZEICHEN
+===================================== */
 
 .kennzeichen {
-  background-color: white;
-  border: 2px solid #0f1169;
-  border-radius: 4px;
+  display: inline-block;
 
-  padding: 5px 10px;
+  background-color: #ffffff;
+  border: 2px solid #1c4775;
+  border-radius: 6px;
 
-  font-size: 16px;
+  padding: 7px 15px;
+
+  font-size: 17px;
   font-weight: bold;
+  color: #173c68;
 
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
+
+/* =====================================
+   FAHRZEUG INFORMATIONEN
+===================================== */
 
 .fahrzeug-info {
-  font-size: 16px;
-  font-weight: bold;
-  color: #4e0404;
+  font-size: 15px;
+  font-weight: 600;
+  color: #34445d;
+  margin: 5px 0;
 }
+
+/* =====================================
+   BAUJAHR
+===================================== */
 
 .baujahr {
   font-size: 14px;
   margin-top: 7px;
-  color: #0d0940;
+  color: #64748b;
 }
 
-/* Fahrzeugdeteils popup */
+/* =====================================
+   FAHRZEUGDETAILS BUTTON
+===================================== */
 
 .details-button {
-  border: none;
-  background-color: transparent;
-  color: #05054e;
+  background-color: #ffffff;
+  color: #0756ad;
+
+  border: 1px solid #0865d9;
+  border-radius: 7px;
+
+  padding: 8px 14px;
+
   font-size: 14px;
+  font-weight: 600;
+
   cursor: pointer;
+  transition: all 0.2s ease;
 }
+
+.details-button:hover {
+  background-color: #0865d9;
+  color: #ffffff;
+}
+
+.details-button:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 3px;
+}
+
+/* =====================================
+   POPUP HINTERGRUND
+===================================== */
+
 .popup-overlay {
   position: fixed;
   inset: 0;
 
-  background: rgba(0, 0, 0, 0.723);
+  background: rgba(15, 35, 65, 0.65);
+  backdrop-filter: blur(3px);
 
   display: flex;
   justify-content: center;
   align-items: center;
 
+  padding: 15px;
+  box-sizing: border-box;
+
   z-index: 9999;
 }
+
+/* =====================================
+   POPUP FENSTER
+===================================== */
 
 .popup {
   position: relative;
 
-  background: white;
-  padding: 25px;
+  background-color: #ffffff;
 
-  width: 255px;
-  max-width: 90vw;
-  max-height: 80vh;
+  width: 420px;
+  max-width: 100%;
+  max-height: 85vh;
+
+  padding: 30px 25px 25px;
 
   overflow-y: auto;
 
-  border-radius: 12px;
+  border: 1px solid #d5dfef;
+  border-radius: 16px;
 
-  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.507);
+  box-shadow: 0 15px 45px rgba(10, 35, 70, 0.22);
+
+  box-sizing: border-box;
+
+  animation: popupOeffnen 0.2s ease;
 }
+
+/* =====================================
+   POPUP ANIMATION
+===================================== */
+
+@keyframes popupOeffnen {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =====================================
+   POPUP SCHLIESSEN BUTTON
+===================================== */
 
 .popup-schliessen {
   position: absolute;
-  top: 10px;
-  right: 10px;
+
+  top: 12px;
+  right: 12px;
+
+  width: 35px;
+  height: 35px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
   border: none;
-  background: transparent;
+  border-radius: 8px;
 
-  font-size: 22px;
+  background-color: #f0f4fa;
+  color: #183b65;
+
+  font-size: 20px;
   cursor: pointer;
+
+  transition: 0.2s;
+}
+
+.popup-schliessen:hover {
+  background-color: #e0eaf8;
+  color: #0756ad;
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 550px) {
+  .popup {
+    width: 100%;
+    max-width: 380px;
+
+    padding: 28px 18px 20px;
+
+    border-radius: 14px;
+  }
+
+  .fahrzeug-karte {
+    padding: 15px;
+  }
+
+  .kennzeichen {
+    font-size: 15px;
+  }
 }

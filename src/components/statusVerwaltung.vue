@@ -45,6 +45,8 @@ function bestaetigen() {
 function abbrechen() {
   bestaetigungAnzeigen.value = false
 }
+
+
 </script>
 
 <template>

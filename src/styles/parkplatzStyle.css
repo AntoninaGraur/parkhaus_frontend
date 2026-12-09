@@ -1,90 +1,342 @@
+/* =====================================
+   GRUNDEINSTELLUNGEN
+===================================== */
+
 .parkplatz-container {
-  padding: 10px;
+  padding: 20px;
   font-family: Arial, sans-serif;
+  color: #172033;
+  background-color: #f5f7fc;
+  min-height: 100vh;
+  box-sizing: border-box;
 }
+
+.parkplatz-container h3 {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.parkplatz-container h4 {
+  font-size: 20px;
+  color: #183b65;
+}
+
+/* =====================================
+   PARKPLATZ GRID
+===================================== */
 
 .parkplatz-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 15px;
 }
+
+/* =====================================
+   EINZELNE PARKPLATZKARTE
+===================================== */
 
 .parkplatz {
-  padding: 20px;
-  border-radius: 10px;
-  text-align: center;
-  border: 2px solid #ccc;
+  background-color: #ffffff;
+  border: 1px solid #d5dfef;
+  border-radius: 12px;
+
+  padding: 18px;
+  min-height: 150px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  text-align: left;
+
+  box-shadow: 0 2px 6px rgba(20, 50, 90, 0.05);
+
+  transition:
+    box-shadow 0.2s,
+    transform 0.2s;
 }
+
+.parkplatz:hover {
+  box-shadow: 0 5px 15px rgba(20, 50, 90, 0.12);
+  transform: translateY(-2px);
+}
+
+.parkplatz h3 {
+  font-size: 20px;
+  font-weight: bold;
+  color: #172033;
+  margin: 0 0 12px;
+}
+
+.parkplatz p {
+  font-size: 14px;
+  margin: 5px 0;
+  color: #34445d;
+}
+
+/* =====================================
+   PARKPLATZSTATUS
+===================================== */
+
+/* Frei */
 
 .parkplatz.frei {
-  background-color: #b7e4c7;
-  border-color: #2d6a4f;
+  background-color: #ffffff;
+  border-color: #cbd9ed;
 }
+
+/* Belegt */
 
 .parkplatz.belegt {
-  background-color: #ffb3b3;
-  border-color: #d00000;
+  background-color: #ffffff;
+  border-color: #cbd9ed;
 }
+
+/* Gesperrt */
 
 .parkplatz.gesperrt {
-  background-color: #ef9504;
-  border-color: #702f04;
+  background-color: #ffffff;
+  border-color: #cbd9ed;
 }
 
-/* Auswahl der Parkebenen */
+/* =====================================
+   STATUSVERWALTUNG
+===================================== */
 
-.ebenen-auswahl {
-  display: flex;
-  gap: 15px;
-  margin-bottom: 25px;
-  flex-wrap: wrap;
+.status-verwaltung {
+  margin-top: 12px;
+  width: 100%;
 }
 
-.ebene-button {
-  padding: 12px 25px;
-  border: 2px solid #d7e2f0;
-  border-radius: 8px;
-  background-color: white;
-  color: #000080;
-  font-size: 16px;
-  font-weight: bold;
+.status-verwaltung button {
+  width: 100%;
+  padding: 10px 12px;
+
+  background-color: #ffffff;
+  color: #0756ad;
+
+  border: 1.5px solid #0865d9;
+  border-radius: 7px;
+
+  font-size: 14px;
+  font-weight: 600;
+
   cursor: pointer;
   transition: 0.2s;
 }
 
-.ebene-button:hover {
-  background-color: #8eb7f869;
+.status-verwaltung button:hover {
+  background-color: #0865d9;
+  color: #ffffff;
 }
 
-.ebene-button.aktiv {
-  background-color: #8eb7f8b2;
-  color: #000080;
-}
-
-.ebene-button:focus-visible {
-  outline: 3px solid #ff9900;
-  outline-offset: 3px;
-}
-
-/* Fahrzeug innerhalb eines belegten Parkplatzes */
+/* =====================================
+   FAHRZEUG IM PARKPLATZ
+===================================== */
 
 .fahrzeug-im-parkplatz {
-  margin-top: 2px;
-  padding: 2px;
-  background-color: #e2e0e0;
-  border: 2px solid #0f1169;
-  border-radius: 6px;
-  text-align: center;
+  width: 100%;
+  margin-top: 10px;
+  padding: 10px;
+
+  box-sizing: border-box;
+
+  background-color: #f4f7fc;
+  border: 1px solid #d5dfef;
+  border-radius: 8px;
+
+  text-align: left;
 }
 
 .fahrzeug-im-parkplatz strong {
   display: block;
   font-size: 14px;
-  color: #05054e;
+  color: #173c68;
 }
 
 .fahrzeug-im-parkplatz p {
-  margin: 5px 0 0;
   font-size: 13px;
-  color: #4e0404;
+  color: #53647b;
+}
+
+/* =====================================
+   FAHRZEUGDETAILS BUTTON
+===================================== */
+
+.details-button {
+  background-color: #ffffff;
+  color: #0756ad;
+
+  border: 1px solid #0865d9;
+  border-radius: 7px;
+
+  padding: 8px 12px;
+  margin-top: 8px;
+
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.details-button:hover {
+  background-color: #0865d9;
+  color: white;
+}
+
+/* =====================================
+   PARKETAGEN AUSWAHL
+===================================== */
+
+.ebenen-auswahl {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+
+.ebene-button {
+  padding: 10px 22px;
+
+  border: 1px solid #d5dfef;
+  border-radius: 8px;
+
+  background-color: #ffffff;
+  color: #183b65;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.ebene-button:hover {
+  background-color: #e8f1ff;
+}
+
+.ebene-button.aktiv {
+  background-color: #0865d9;
+  color: #ffffff;
+  border-color: #0865d9;
+}
+
+/* =====================================
+   FAHRZEUG POPUP
+===================================== */
+
+.popup-overlay {
+  position: fixed;
+  inset: 0;
+
+  background: rgba(10, 25, 50, 0.65);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  z-index: 9999;
+}
+
+.popup {
+  position: relative;
+
+  background: #ffffff;
+  padding: 25px;
+
+  width: 300px;
+  max-width: 90vw;
+  max-height: 80vh;
+
+  overflow-y: auto;
+
+  border-radius: 12px;
+
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+}
+
+.popup-schliessen {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+
+  border: none;
+  background: transparent;
+
+  color: #183b65;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+/* =====================================
+   LADE- UND FEHLERMELDUNGEN
+===================================== */
+
+.parkplatz-container > p {
+  padding: 12px;
+  border-radius: 8px;
+  background-color: #ffffff;
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+/* Tablets */
+
+@media (max-width: 900px) {
+  .parkplatz-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Smartphones */
+
+@media (max-width: 550px) {
+  .parkplatz-container {
+    padding: 12px;
+  }
+
+  .parkplatz-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .parkplatz {
+    min-height: 120px;
+    padding: 15px;
+  }
+
+  .ebenen-auswahl {
+    gap: 7px;
+  }
+
+  .ebene-button {
+    flex: 1;
+    padding: 10px;
+    font-size: 13px;
+  }
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.status-badge.frei {
+  background: #e1efff;
+  color: #0756ad;
+}
+
+.status-badge.belegt {
+  background: #e9edf3;
+  color: #34445d;
+}
+
+.status-badge.gesperrt {
+  background: #fee2e2;
+  color: #dc2626;
 }

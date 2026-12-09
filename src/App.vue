@@ -1,6 +1,7 @@
 <script setup>
-import ParkplatzKart from './components/parkplatzKart.vue'
+//import ParkplatzKart from './components/parkplatzKart.vue'
 import ParkPlatzHeaderStatistik from './components/parkPlatzHeaderStatistik.vue'
+import ParplatzView from './views/ParkplatzView.vue'
 
 
 
@@ -11,8 +12,7 @@ import ParkPlatzHeaderStatistik from './components/parkPlatzHeaderStatistik.vue'
   <div>
 
     <ParkPlatzHeaderStatistik />
-
-    <ParkplatzKart />
+    <ParplatzView />
 
   </div>
 </template>
