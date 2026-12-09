@@ -14,13 +14,7 @@
 .parkplatz-nummer {
   font-size: 22px;
   font-weight: 700;
-  margin-bottom: 0;
-}
-
-.parkplatz-ebene-header {
-  margin: 0px;
-  font-size: 20px;
-  color: #183b65;
+  margin: 0;
 }
 
 /* =====================================
@@ -41,9 +35,7 @@
   background-color: #ffffff;
   border: 1px solid #d5dfef;
   border-radius: 12px;
-
   padding: 18px;
-  min-height: 150px;
 
   display: flex;
   flex-direction: column;
@@ -64,8 +56,8 @@
   transform: translateY(-2px);
 }
 
-.parkplatz h3 {
-  font-size: 20px;
+.parkplatz-header {
+  font-size: 25px;
   font-weight: bold;
   color: #172033;
   margin: 0 0 12px;
@@ -139,7 +131,7 @@
 
 .fahrzeug-im-parkplatz {
   width: 100%;
-  margin-top: 10px;
+
   padding: 10px;
 
   box-sizing: border-box;
@@ -173,7 +165,7 @@
   border: 1px solid #0865d9;
   border-radius: 7px;
 
-  padding: 8px 12px;
+  padding: 8px 9px;
   margin-top: 8px;
 
   font-size: 13px;
@@ -185,8 +177,29 @@
   color: white;
 }
 
+.fahrzeug-zeile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+}
+
+.fahrzeug-zeile p {
+  margin: 0;
+  font-size: 13px;
+  color: #53647b;
+}
+
+.fahrzeug-zeile .details-button {
+  flex-shrink: 0;
+  margin: 0;
+  padding: 7px 10px;
+  white-space: nowrap;
+}
+
 /* =====================================
-   PARKETAGEN AUSWAHL
+   PARKebenen AUSWAHL
 ===================================== */
 
 .ebenen-auswahl {
@@ -324,7 +337,8 @@
   padding: 5px 12px;
   border-radius: 20px;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 800;
+  margin: 0;
 }
 
 .status-badge.frei {

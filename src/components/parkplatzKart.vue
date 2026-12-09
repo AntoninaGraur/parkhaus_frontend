@@ -43,16 +43,17 @@ const emit = defineEmits(['details-oeffnen', 'status-aendern'])
         <strong>
           {{ fahrzeug.kennzeichen }}
         </strong>
+        <div class="fahrzeug-zeile">
+          <p>
+            {{ fahrzeug.marke }}
+            {{ fahrzeug.modell }}
+          </p>
 
-        <p>
-          {{ fahrzeug.marke }}
-          {{ fahrzeug.modell }}
-        </p>
-
-        <!-- Fahrzeugdetails öffnen -->
-        <button class="details-button" @click="emit('details-oeffnen', platz)" aria-label="Fahrzeugdetails anzeigen">
-          Fahrzeugdetails
-        </button>
+          <!-- Fahrzeugdetails öffnen -->
+          <button class="details-button" @click="emit('details-oeffnen', platz)" aria-label="Fahrzeugdetails anzeigen">
+            Fahrzeugdetails
+          </button>
+        </div>
       </template>
       <p v-else>Fahrzeugdaten nicht gefunden</p>
     </div>

@@ -68,7 +68,7 @@ function popupSchliessen() {
     <!-- Suche -->
     <SuchenKart @filter-aendern="filterAktualisieren" />
 
-    <h3>Parkplätze Übersicht</h3>
+    <h3 class="parkplatz-header">Parkplätze Übersicht</h3>
 
     <!-- Laden -->
     <p v-if="loading">Stellplätze werden geladen...</p>
