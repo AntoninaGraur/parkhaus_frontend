@@ -249,7 +249,7 @@
 
 .popup {
   position: relative;
-
+  border: 4px solid #0b376f;
   background: #ffffff;
   padding: 25px;
 
