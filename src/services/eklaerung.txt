@@ -15,3 +15,87 @@ response.json() wandelt die Antwort in JavaScript-Daten um.
 
 
 export ermöglicht es, die Funktion in anderen Vue-Dateien zu verwenden.
+
+
+
+
+
+<script setup>
+import { computed } from 'vue'
+import '../styles/statusVerwaltungStyle.css'
+
+const props = defineProps({
+  parkplatz: {
+    type: Object,
+    required: true
+  }
+})
+
+const emit = defineEmits([
+  'status-aendern',
+  'schliessen'
+])
+
+const status = computed(() =>
+  String(props.parkplatz.STATUS ?? '').toLowerCase()
+)
+
+const neuerStatus = computed(() => {
+  if (status.value === 'frei') return 'gesperrt'
+  if (status.value === 'gesperrt') return 'frei'
+  return null
+})
+
+function bestaetigen() {
+  if (!neuerStatus.value) return
+
+  emit('status-aendern', {
+    parkplatz: props.parkplatz,
+    neuerStatus: neuerStatus.value
+  })
+
+  emit('schliessen')
+}
+
+function abbrechen() {
+  emit('schliessen')
+}
+</script>
+
+<template>
+  <div class="status-verwaltung">
+
+    <h3>Status ändern</h3>
+
+    <p>
+      Möchtest du Parkplatz
+      <strong>{{ parkplatz.nummer }}</strong>
+      wirklich
+      {{ neuerStatus === 'gesperrt'
+        ? 'sperren'
+        : 'freigeben'
+      }}?
+    </p>
+
+    <div class="status-popup-buttons">
+
+      <button
+        type="button"
+        class="btn-bestaetigen"
+        @click="bestaetigen"
+      >
+        Bestätigen
+      </button>
+
+      <button
+        type="button"
+        class="btn-abbrechen"
+        @click="abbrechen"
+      >
+        Abbrechen
+      </button>
+
+    </div>
+
+  </div>
+</template>

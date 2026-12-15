@@ -1,22 +1,20 @@
 <script setup>
 import { computed, ref } from 'vue'
-import { toast } from 'vue3-toastify'
+//import { toast } from 'vue3-toastify'
 import '../styles/statusVerwaltungStyle.css'
 
 const props = defineProps({
   parkplatz: {
     type: Object,
-    required: true
-  }
+    required: true,
+  },
 })
 
-const emit = defineEmits(['status-aendern'])
+const emit = defineEmits(['status-aendern', 'schliessen'])
 
 const bestaetigungAnzeigen = ref(false)
 
-const status = computed(() =>
-  String(props.parkplatz.STATUS ?? '').toLowerCase()
-)
+const status = computed(() => String(props.parkplatz.STATUS ?? '').toLowerCase())
 
 const neuerStatus = computed(() => {
   if (status.value === 'frei') return 'gesperrt'
@@ -24,60 +22,36 @@ const neuerStatus = computed(() => {
   return null
 })
 
-function statusAendern() {
-  if (!neuerStatus.value) {
-    toast.warning('Dieser Parkplatz kann nicht gesperrt werden.')
-    return
-  }
-
-  bestaetigungAnzeigen.value = true
-}
-
 function bestaetigen() {
+  if (!neuerStatus.value) return
   emit('status-aendern', {
     parkplatz: props.parkplatz,
-    neuerStatus: neuerStatus.value
+    neuerStatus: neuerStatus.value,
   })
+  emit('schliessen')
 
   bestaetigungAnzeigen.value = false
 }
 
 function abbrechen() {
   bestaetigungAnzeigen.value = false
+  emit('schliessen')
 }
-
-
 </script>
 
 <template>
   <div class="status-verwaltung">
-
-    <button v-if="neuerStatus" type="button" @click="statusAendern">
-      {{ status === 'frei'
-        ? 'Parkplatz sperren'
-        : 'Sperrung aufheben'
-      }}
-    </button>
-
-    <p v-if="bestaetigungAnzeigen">
+    <p>
       Möchtest du Parkplatz
       <strong>{{ parkplatz.nummer }}</strong>
       wirklich
-      {{ neuerStatus === 'gesperrt'
-        ? 'sperren'
-        : 'freigeben'
-      }}?
+      {{ neuerStatus === 'gesperrt' ? 'sperren' : 'freigeben' }}?
     </p>
 
-    <div v-if="bestaetigungAnzeigen">
-      <button type="button" @click="bestaetigen">
-        Bestätigen
-      </button>
+    <div class="status-popup-buttons">
+      <button type="button" class="btn-bestaetigen" @click="bestaetigen">Bestätigen</button>
 
-      <button type="button" @click="abbrechen">
-        Abbrechen
-      </button>
+      <button type="button" class="btn-abbrechen" @click="abbrechen">Abbrechen</button>
     </div>
-
   </div>
 </template>

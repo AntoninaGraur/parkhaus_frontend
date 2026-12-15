@@ -98,11 +98,6 @@
    STATUSVERWALTUNG
 ===================================== */
 
-.status-verwaltung {
-  margin-top: 12px;
-  width: 100%;
-}
-
 .status-verwaltung button {
   width: 100%;
   padding: 10px 12px;
@@ -212,7 +207,7 @@
 .ebene-button {
   padding: 10px 22px;
 
-  border: 1px solid #d5dfef;
+  border: 1px solid #0b376f;
   border-radius: 8px;
 
   background-color: #ffffff;

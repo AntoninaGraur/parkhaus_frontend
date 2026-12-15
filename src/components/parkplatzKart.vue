@@ -1,5 +1,5 @@
 <script setup>
-import StatusVerwaltung from './statusVerwaltung.vue'
+//import StatusVerwaltung from './statusVerwaltung.vue'
 import '../styles/parkplatzStyle.css'
 import '../styles/fahrzeugStyle.css'
 // =====================================
@@ -22,7 +22,7 @@ defineProps({
 // 2. EVENTS DEFINIEREN
 // =====================================
 
-const emit = defineEmits(['details-oeffnen', 'status-aendern'])
+const emit = defineEmits(['details-oeffnen', 'status-popup-oeffnen', 'status-aendern'])
 </script>
 
 <template>
@@ -33,8 +33,10 @@ const emit = defineEmits(['details-oeffnen', 'status-aendern'])
       {{ platz.STATUS }}
     </span>
     <div>
-      <!-- Parkplatzstatus verwalten -->
-      <StatusVerwaltung :parkplatz="platz" @status-aendern="emit('status-aendern', $event)" />
+      <button v-if="platz.STATUS === 'frei' || platz.STATUS === 'gesperrt'" class="status-button"
+        @click="emit('status-popup-oeffnen', platz)">
+        {{ platz.STATUS === 'frei' ? 'Parkplatz sperren' : 'Sperrung aufheben' }}
+      </button>
     </div>
 
     <!-- Fahrzeug anzeigen -->
@@ -59,11 +61,3 @@ const emit = defineEmits(['details-oeffnen', 'status-aendern'])
     </div>
   </div>
 </template>
-
-<script>
-export default {
-  components: {
-    StatusVerwaltung,
-  },
-}
-</script>
