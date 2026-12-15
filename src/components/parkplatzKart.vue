@@ -46,10 +46,7 @@ const emit = defineEmits(['details-oeffnen', 'status-popup-oeffnen', 'status-aen
           {{ fahrzeug.kennzeichen }}
         </strong>
         <div class="fahrzeug-zeile">
-          <p>
-            {{ fahrzeug.marke }}
-            {{ fahrzeug.modell }}
-          </p>
+
 
           <!-- Fahrzeugdetails öffnen -->
           <button class="details-button" @click="emit('details-oeffnen', platz)" aria-label="Fahrzeugdetails anzeigen">
